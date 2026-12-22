@@ -24,6 +24,7 @@ taihe_generated_file_path = "$taihe_file_path/out/useriam/face_auth"
 ohos_taihe("face_auth_taihe") {
   taihe_generated_file_path = "$taihe_generated_file_path"
   deps = [ ":face_auth_copy_taihe_idl" ]
+  use_ats = true
   outputs = [
     "$taihe_generated_file_path/src/ohos.userIAM.faceAuth.ani.cpp",
     "$taihe_generated_file_path/src/ohos.userIAM.faceAuth.abi.c",
@@ -32,7 +33,7 @@ ohos_taihe("face_auth_taihe") {
 
 generate_static_abc("face_auth_taihe_abc") {
   base_url = "$taihe_generated_file_path"
-  files = [ "$taihe_generated_file_path/@ohos.userIAM.faceAuth.ets" ]
+  files = [ "$taihe_generated_file_path/@ohos.userIAM.faceAuth.ats" ]
   is_boot_abc = "True"
   device_dst_file = "system/framework/ohos.userIAM.faceAuth.abc"
   dst_file = "$target_out_dir/ohos.userIAM.faceAuth.abc"
