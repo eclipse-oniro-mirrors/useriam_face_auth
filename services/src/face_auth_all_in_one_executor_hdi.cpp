@@ -148,7 +148,8 @@ IamResultCode FaceAuthAllInOneExecutorHdi::Identify(uint64_t scheduleId, const U
     return IamResultCode::SUCCESS;
 }
 
-IamResultCode FaceAuthAllInOneExecutorHdi::Delete(const std::vector<uint64_t> &templateIdList)
+IamResultCode FaceAuthAllInOneExecutorHdi::Delete(const std::vector<uint64_t> &templateIdList,
+    [[maybe_unused]] const std::vector<uint8_t> &extraInfo)
 {
     IF_FALSE_LOGE_AND_RETURN_VAL(executorProxy_ != nullptr, IamResultCode::GENERAL_ERROR);
     int32_t status = executorProxy_->Delete(templateIdList);
